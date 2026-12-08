@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "npm run verify",
+    "verify": "esbuild scripts/verify-rollback.ts --bundle --platform=node --format=esm --outfile=scripts/.build/verify.mjs && node scripts/.build/verify.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

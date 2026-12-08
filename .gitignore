@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .DS_Store
+scripts/.build/
 
 # PINRU annotation baseline
 node_modules/

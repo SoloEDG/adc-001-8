@@ -1,0 +1,1073 @@
+{
+  "generatedAt": "2026-12-08T16:44:56.995Z",
+  "engine": "src/migration.ts (shared by React UI and this verifier)",
+  "verification": {
+    "totalChecks": 47,
+    "passed": 47,
+    "failed": 0,
+    "allPassed": true,
+    "ledgerEntries": 20,
+    "ledgerChainOk": true,
+    "ledgerFile": "verification/run-ledger.jsonl"
+  },
+  "sourceTopology": {
+    "versionId": "TOPO-SRC-4P-1BDC91",
+    "signature": "nodes=4;mode=partitioned",
+    "layoutDigest": "1bdc91c44cfeea",
+    "nodes": [
+      {
+        "id": "worker-01",
+        "capacity": 96,
+        "shardIds": [
+          "S0",
+          "S4"
+        ]
+      },
+      {
+        "id": "worker-02",
+        "capacity": 96,
+        "shardIds": [
+          "S1",
+          "S5"
+        ]
+      },
+      {
+        "id": "worker-03",
+        "capacity": 96,
+        "shardIds": [
+          "S2"
+        ]
+      },
+      {
+        "id": "worker-04",
+        "capacity": 96,
+        "shardIds": [
+          "S3"
+        ]
+      }
+    ],
+    "capacityBaseline": {
+      "totalCapacity": 384,
+      "committedBytes": 324,
+      "stagedBytes": 0,
+      "confirmedBytes": 0,
+      "orphanBytes": 0,
+      "physicalBytes": 324,
+      "placementFeasible": false,
+      "committedOverloadNodes": [
+        "worker-02"
+      ],
+      "physicalOverloadNodes": [
+        "worker-02"
+      ],
+      "nodes": [
+        {
+          "nodeId": "worker-01",
+          "capacity": 96,
+          "committedBytes": 96,
+          "stagedBytes": 0,
+          "confirmedBytes": 0,
+          "orphanBytes": 0,
+          "physicalBytes": 96,
+          "committedOverCapacity": false,
+          "physicalOverCapacity": false
+        },
+        {
+          "nodeId": "worker-02",
+          "capacity": 96,
+          "committedBytes": 114,
+          "stagedBytes": 0,
+          "confirmedBytes": 0,
+          "orphanBytes": 0,
+          "physicalBytes": 114,
+          "committedOverCapacity": true,
+          "physicalOverCapacity": true
+        },
+        {
+          "nodeId": "worker-03",
+          "capacity": 96,
+          "committedBytes": 48,
+          "stagedBytes": 0,
+          "confirmedBytes": 0,
+          "orphanBytes": 0,
+          "physicalBytes": 48,
+          "committedOverCapacity": false,
+          "physicalOverCapacity": false
+        },
+        {
+          "nodeId": "worker-04",
+          "capacity": 96,
+          "committedBytes": 66,
+          "stagedBytes": 0,
+          "confirmedBytes": 0,
+          "orphanBytes": 0,
+          "physicalBytes": 66,
+          "committedOverCapacity": false,
+          "physicalOverCapacity": false
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "A-pre-commit",
+      "title": "时序 A · 提交前失败（commit-prepare）",
+      "runId": "run-0249",
+      "recordId": "MR-0001",
+      "timing": "pre-commit",
+      "params": {
+        "nodeCount": 4,
+        "mode": "partitioned"
+      },
+      "phase": "rolled-back",
+      "outcome": "failed-pre-commit",
+      "sourceTopologyVersion": "TOPO-SRC-4P-1BDC91",
+      "targetTopologyVersion": "TOPO-TGT-4P-1BDC91",
+      "targetLayoutDigest": "1bdc91c44cfeea",
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "step": 48200,
+        "shardCount": 6,
+        "totalBytes": 324,
+        "digest": "CKPT-1F956C53D1",
+        "crc": "CRC32-D7A37B81"
+      },
+      "failureStage": "commit-prepare",
+      "failureStageLabel": "提交前失败（提交事务/版本登记阶段）",
+      "failureReason": "提交协调器在登记目标拓扑版本 TOPO-TGT-4P-1BDC91 时不可用（故障注入），任何分片均未进入 confirmed",
+      "confirmedShards": [],
+      "stagedShards": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "orphanedShardIds": [],
+      "discardedShardIds": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "capacityAtFailure": {
+        "totalCapacity": 384,
+        "committedBytes": 324,
+        "stagedBytes": 324,
+        "confirmedBytes": 0,
+        "orphanBytes": 0,
+        "physicalBytes": 648,
+        "placementFeasible": false,
+        "committedOverloadNodes": [
+          "worker-02"
+        ],
+        "physicalOverloadNodes": [
+          "worker-01",
+          "worker-02",
+          "worker-04"
+        ],
+        "nodes": [
+          {
+            "nodeId": "worker-01",
+            "capacity": 96,
+            "committedBytes": 96,
+            "stagedBytes": 96,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 192,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-02",
+            "capacity": 96,
+            "committedBytes": 114,
+            "stagedBytes": 114,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 228,
+            "committedOverCapacity": true,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "capacity": 96,
+            "committedBytes": 48,
+            "stagedBytes": 48,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 96,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "capacity": 96,
+            "committedBytes": 66,
+            "stagedBytes": 66,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 132,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": true
+          }
+        ]
+      },
+      "capacityAtRollback": {
+        "totalCapacity": 384,
+        "committedBytes": 324,
+        "stagedBytes": 0,
+        "confirmedBytes": 0,
+        "orphanBytes": 0,
+        "physicalBytes": 324,
+        "placementFeasible": false,
+        "committedOverloadNodes": [
+          "worker-02"
+        ],
+        "physicalOverloadNodes": [
+          "worker-02"
+        ],
+        "nodes": [
+          {
+            "nodeId": "worker-01",
+            "capacity": 96,
+            "committedBytes": 96,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 96,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          },
+          {
+            "nodeId": "worker-02",
+            "capacity": 96,
+            "committedBytes": 114,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 114,
+            "committedOverCapacity": true,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "capacity": 96,
+            "committedBytes": 48,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 48,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "capacity": 96,
+            "committedBytes": 66,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 66,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          }
+        ]
+      },
+      "capacityAfterCleanup": null,
+      "rollbackConclusion": "回滚完成：生效拓扑已恢复为提交前版本 TOPO-SRC-4P-1BDC91。提交前失败时序下没有已确认目标分片；本次迁移写入的临时目标分片 S0、S1、S2、S3、S4、S5 已全部撤销。源检查点 checkpoint-48200 的 6 个源分片仍被训练任务 task-decoder-v4-18b 引用，全部保留。容量统计回到提交前基线：提交态 324 GB / 物理 324 GB。恢复结论：源拓扑即当前可用拓扑，可直接恢复训练。",
+      "invariants": {
+        "topologyRestored": true,
+        "sourceReferencesPreserved": true,
+        "sourceArtifactsIntact": true,
+        "confirmedMarkedOrphaned": true,
+        "orphansNotMarkedRestored": true,
+        "noTargetActiveAfterRollback": true,
+        "rollbackScopedToRun": true
+      },
+      "statusLabel": "已回滚源拓扑",
+      "checks": [
+        {
+          "name": "A1 失败阶段为 commit-prepare（提交前）",
+          "pass": true
+        },
+        {
+          "name": "A2 没有任何分片被确认（confirmed=[]）",
+          "pass": true
+        },
+        {
+          "name": "A3 失败时刻 6 个目标产物全部停留在 staged",
+          "pass": true
+        },
+        {
+          "name": "A4 失败时刻拓扑指针仍指向源版本",
+          "pass": true
+        },
+        {
+          "name": "A5 运行记录保留版本/检查点摘要/失败阶段",
+          "pass": true
+        },
+        {
+          "name": "A6 回滚后拓扑恢复为提交前源版本",
+          "pass": true
+        },
+        {
+          "name": "A7 回滚只撤销本次目标临时分片：6 个 discard-staged，0 孤立",
+          "pass": true
+        },
+        {
+          "name": "A8 源检查点被训练任务引用且 6/6 保留",
+          "pass": true
+        },
+        {
+          "name": "A9 容量统计回到提交前基线 324 GB（无孤立占用）",
+          "pass": true
+        },
+        {
+          "name": "A10 恢复结论明确为源拓扑可恢复、临时分片已撤销",
+          "pass": true
+        },
+        {
+          "name": "A11 回滚不变量全部成立",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "B-partial-commit",
+      "title": "时序 B · 部分提交后失败（commit-confirm，S0/S1 已确认）",
+      "runId": "run-0250",
+      "recordId": "MR-0002",
+      "timing": "partial-commit",
+      "params": {
+        "nodeCount": 4,
+        "mode": "partitioned"
+      },
+      "phase": "rolled-back",
+      "outcome": "failed-partial-commit",
+      "sourceTopologyVersion": "TOPO-SRC-4P-1BDC91",
+      "targetTopologyVersion": "TOPO-TGT-4P-1BDC91",
+      "targetLayoutDigest": "1bdc91c44cfeea",
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "step": 48200,
+        "shardCount": 6,
+        "totalBytes": 324,
+        "digest": "CKPT-1F956C53D1",
+        "crc": "CRC32-D7A37B81"
+      },
+      "failureStage": "commit-confirm",
+      "failureStageLabel": "部分提交后失败（分片确认阶段）",
+      "failureReason": "确认 S2 时目标节点 worker-03 的写入确认响应超时；S0、S1 已 durable 确认，拓扑切换尚未发生",
+      "confirmedShards": [
+        "S0",
+        "S1"
+      ],
+      "stagedShards": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "orphanedShardIds": [
+        "S0",
+        "S1"
+      ],
+      "discardedShardIds": [
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "capacityAtFailure": {
+        "totalCapacity": 384,
+        "committedBytes": 324,
+        "stagedBytes": 210,
+        "confirmedBytes": 114,
+        "orphanBytes": 0,
+        "physicalBytes": 648,
+        "placementFeasible": false,
+        "committedOverloadNodes": [
+          "worker-02"
+        ],
+        "physicalOverloadNodes": [
+          "worker-01",
+          "worker-02",
+          "worker-04"
+        ],
+        "nodes": [
+          {
+            "nodeId": "worker-01",
+            "capacity": 96,
+            "committedBytes": 96,
+            "stagedBytes": 42,
+            "confirmedBytes": 54,
+            "orphanBytes": 0,
+            "physicalBytes": 192,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-02",
+            "capacity": 96,
+            "committedBytes": 114,
+            "stagedBytes": 54,
+            "confirmedBytes": 60,
+            "orphanBytes": 0,
+            "physicalBytes": 228,
+            "committedOverCapacity": true,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "capacity": 96,
+            "committedBytes": 48,
+            "stagedBytes": 48,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 96,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "capacity": 96,
+            "committedBytes": 66,
+            "stagedBytes": 66,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 132,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": true
+          }
+        ]
+      },
+      "capacityAtRollback": {
+        "totalCapacity": 384,
+        "committedBytes": 324,
+        "stagedBytes": 0,
+        "confirmedBytes": 0,
+        "orphanBytes": 114,
+        "physicalBytes": 438,
+        "placementFeasible": false,
+        "committedOverloadNodes": [
+          "worker-02"
+        ],
+        "physicalOverloadNodes": [
+          "worker-01",
+          "worker-02"
+        ],
+        "nodes": [
+          {
+            "nodeId": "worker-01",
+            "capacity": 96,
+            "committedBytes": 96,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 54,
+            "physicalBytes": 150,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-02",
+            "capacity": 96,
+            "committedBytes": 114,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 60,
+            "physicalBytes": 174,
+            "committedOverCapacity": true,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "capacity": 96,
+            "committedBytes": 48,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 48,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "capacity": 96,
+            "committedBytes": 66,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 66,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          }
+        ]
+      },
+      "capacityAfterCleanup": {
+        "totalCapacity": 384,
+        "committedBytes": 324,
+        "stagedBytes": 0,
+        "confirmedBytes": 0,
+        "orphanBytes": 0,
+        "physicalBytes": 324,
+        "placementFeasible": false,
+        "committedOverloadNodes": [
+          "worker-02"
+        ],
+        "physicalOverloadNodes": [
+          "worker-02"
+        ],
+        "nodes": [
+          {
+            "nodeId": "worker-01",
+            "capacity": 96,
+            "committedBytes": 96,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 96,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          },
+          {
+            "nodeId": "worker-02",
+            "capacity": 96,
+            "committedBytes": 114,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 114,
+            "committedOverCapacity": true,
+            "physicalOverCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "capacity": 96,
+            "committedBytes": 48,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 48,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "capacity": 96,
+            "committedBytes": 66,
+            "stagedBytes": 0,
+            "confirmedBytes": 0,
+            "orphanBytes": 0,
+            "physicalBytes": 66,
+            "committedOverCapacity": false,
+            "physicalOverCapacity": false
+          }
+        ]
+      },
+      "rollbackConclusion": "回滚完成：生效拓扑已恢复为提交前版本 TOPO-SRC-4P-1BDC91。源检查点 checkpoint-48200 的 6 个源分片仍被训练任务 task-decoder-v4-18b 引用，全部保留未删除。本次已确认的 S0、S1（2 个目标副本，114 GB）未被记为恢复，已标记为「孤立待清理」；临时分片 S2、S3、S4、S5 已撤销。容量统计：提交态 324 GB（源拓扑基线），含孤立物理占用 438 GB。恢复结论：可基于源拓扑与源检查点恢复训练，孤立分片待 GC 清理。",
+      "invariants": {
+        "topologyRestored": true,
+        "sourceReferencesPreserved": true,
+        "sourceArtifactsIntact": true,
+        "confirmedMarkedOrphaned": true,
+        "orphansNotMarkedRestored": true,
+        "noTargetActiveAfterRollback": true,
+        "rollbackScopedToRun": true
+      },
+      "statusLabel": "已回滚源拓扑 · 孤立分片已清理",
+      "checks": [
+        {
+          "name": "B1 失败阶段为 commit-confirm，已确认 S0、S1",
+          "pass": true
+        },
+        {
+          "name": "B2 失败时刻产物状态：S0/S1 confirmed，其余 staged",
+          "pass": true
+        },
+        {
+          "name": "B3 失败时刻容量：源提交 324 + 已确认 114 + 临时 210 = 物理 648",
+          "pass": true
+        },
+        {
+          "name": "B4 回滚后 S0/S1 标记 orphaned-pending（孤立待清理），不是已恢复",
+          "pass": true
+        },
+        {
+          "name": "B5 回滚后容量：提交态 324，孤立 114，物理 438；节点级过载可见",
+          "pass": true
+        },
+        {
+          "name": "B6 源检查点与引用关系不受回滚影响",
+          "pass": true
+        },
+        {
+          "name": "B7 恢复结论必须写明孤立待清理而非恢复",
+          "pass": true
+        },
+        {
+          "name": "B8 清理孤立分片后容量回到源基线，回滚快照不被改写",
+          "pass": true
+        },
+        {
+          "name": "B9 回滚全部不变量成立",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "C-success",
+      "title": "对照 C · 完整提交成功（6 节点参数分片）",
+      "runId": "run-0251",
+      "recordId": "MR-0003",
+      "timing": "success",
+      "params": {
+        "nodeCount": 6,
+        "mode": "partitioned"
+      },
+      "phase": "succeeded",
+      "outcome": "succeeded",
+      "sourceTopologyVersion": "TOPO-SRC-4P-1BDC91",
+      "targetTopologyVersion": "TOPO-TGT-6P-BABA17",
+      "targetLayoutDigest": "baba17503dbd8",
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "step": 48200,
+        "shardCount": 6,
+        "totalBytes": 324,
+        "digest": "CKPT-1F956C53D1",
+        "crc": "CRC32-D7A37B81"
+      },
+      "failureStage": null,
+      "failureStageLabel": null,
+      "failureReason": null,
+      "confirmedShards": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "stagedShards": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "orphanedShardIds": [],
+      "discardedShardIds": [],
+      "capacityAtFailure": null,
+      "capacityAtRollback": null,
+      "capacityAfterCleanup": null,
+      "rollbackConclusion": null,
+      "invariants": null,
+      "statusLabel": "迁移完成 · 目标拓扑生效",
+      "checks": [
+        {
+          "name": "C1 成功时序切换到目标拓扑并全部 active",
+          "pass": true
+        },
+        {
+          "name": "C2 6 节点目标布局容量可行（每分片独占节点）",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "parameterMatrix": [
+    {
+      "params": {
+        "nodeCount": 6,
+        "mode": "partitioned"
+      },
+      "label": "6 节点 · 参数分片（均衡）",
+      "targetCommitted": 324,
+      "targetCapacityTotal": 576,
+      "targetFeasible": true,
+      "targetOverload": [],
+      "orphanBytes": 114,
+      "orphanArtifacts": 2,
+      "orphanHosts": [
+        "worker-01",
+        "worker-02"
+      ],
+      "physicalAfterRollback": 438,
+      "runId": "run-0252",
+      "recordId": "MR-0004",
+      "targetVersionId": "TOPO-TGT-6P-BABA17",
+      "targetLayoutDigest": "baba17503dbd8",
+      "targetCommittedBytes": 324,
+      "rollbackCommittedBytes": 324,
+      "rollbackOrphanBytes": 114,
+      "rollbackPhysicalBytes": 438,
+      "cleanedPhysicalBytes": 324,
+      "statusLabelAfterRollback": "已回滚源拓扑 · 孤立分片已清理",
+      "conclusion": "回滚完成：生效拓扑已恢复为提交前版本 TOPO-SRC-4P-1BDC91。源检查点 checkpoint-48200 的 6 个源分片仍被训练任务 task-decoder-v4-18b 引用，全部保留未删除。本次已确认的 S0、S1（2 个目标副本，114 GB）未被记为恢复，已标记为「孤立待清理」；临时分片 S2、S3、S4、S5 已撤销。容量统计：提交态 324 GB（源拓扑基线），含孤立物理占用 438 GB。恢复结论：可基于源拓扑与源检查点恢复训练，孤立分片待 GC 清理。"
+    },
+    {
+      "params": {
+        "nodeCount": 8,
+        "mode": "partitioned"
+      },
+      "label": "8 节点 · 参数分片（含空闲节点）",
+      "targetCommitted": 324,
+      "targetCapacityTotal": 768,
+      "targetFeasible": true,
+      "targetOverload": [],
+      "orphanBytes": 114,
+      "orphanArtifacts": 2,
+      "orphanHosts": [
+        "worker-01",
+        "worker-02"
+      ],
+      "physicalAfterRollback": 438,
+      "runId": "run-0253",
+      "recordId": "MR-0005",
+      "targetVersionId": "TOPO-TGT-8P-341E2D",
+      "targetLayoutDigest": "341e2d647e143",
+      "targetCommittedBytes": 324,
+      "rollbackCommittedBytes": 324,
+      "rollbackOrphanBytes": 114,
+      "rollbackPhysicalBytes": 438,
+      "cleanedPhysicalBytes": 324,
+      "statusLabelAfterRollback": "已回滚源拓扑 · 孤立分片已清理",
+      "conclusion": "回滚完成：生效拓扑已恢复为提交前版本 TOPO-SRC-4P-1BDC91。源检查点 checkpoint-48200 的 6 个源分片仍被训练任务 task-decoder-v4-18b 引用，全部保留未删除。本次已确认的 S0、S1（2 个目标副本，114 GB）未被记为恢复，已标记为「孤立待清理」；临时分片 S2、S3、S4、S5 已撤销。容量统计：提交态 324 GB（源拓扑基线），含孤立物理占用 438 GB。恢复结论：可基于源拓扑与源检查点恢复训练，孤立分片待 GC 清理。"
+    },
+    {
+      "params": {
+        "nodeCount": 5,
+        "mode": "partitioned"
+      },
+      "label": "5 节点 · 参数分片（worker-01 过载 108/96）",
+      "targetCommitted": 324,
+      "targetCapacityTotal": 480,
+      "targetFeasible": false,
+      "targetOverload": [
+        "worker-01"
+      ],
+      "orphanBytes": 114,
+      "orphanArtifacts": 2,
+      "orphanHosts": [
+        "worker-01",
+        "worker-02"
+      ],
+      "physicalAfterRollback": 438,
+      "runId": "run-0254",
+      "recordId": "MR-0006",
+      "targetVersionId": "TOPO-TGT-5P-17D665",
+      "targetLayoutDigest": "17d66587e1a79c",
+      "targetCommittedBytes": 324,
+      "rollbackCommittedBytes": 324,
+      "rollbackOrphanBytes": 114,
+      "rollbackPhysicalBytes": 438,
+      "cleanedPhysicalBytes": 324,
+      "statusLabelAfterRollback": "已回滚源拓扑 · 孤立分片已清理",
+      "conclusion": "回滚完成：生效拓扑已恢复为提交前版本 TOPO-SRC-4P-1BDC91。源检查点 checkpoint-48200 的 6 个源分片仍被训练任务 task-decoder-v4-18b 引用，全部保留未删除。本次已确认的 S0、S1（2 个目标副本，114 GB）未被记为恢复，已标记为「孤立待清理」；临时分片 S2、S3、S4、S5 已撤销。容量统计：提交态 324 GB（源拓扑基线），含孤立物理占用 438 GB。恢复结论：可基于源拓扑与源检查点恢复训练，孤立分片待 GC 清理。"
+    },
+    {
+      "params": {
+        "nodeCount": 4,
+        "mode": "replicated"
+      },
+      "label": "4 节点 · 全量复制（每节点 6 分片 / 384 GB）",
+      "targetCommitted": 1296,
+      "targetCapacityTotal": 1536,
+      "targetFeasible": true,
+      "targetOverload": [],
+      "orphanBytes": 456,
+      "orphanArtifacts": 8,
+      "orphanHosts": [
+        "worker-01",
+        "worker-02",
+        "worker-03",
+        "worker-04"
+      ],
+      "physicalAfterRollback": 780,
+      "runId": "run-0255",
+      "recordId": "MR-0007",
+      "targetVersionId": "TOPO-TGT-4R-1AB5AD",
+      "targetLayoutDigest": "1ab5ad548431f6",
+      "targetCommittedBytes": 1296,
+      "rollbackCommittedBytes": 324,
+      "rollbackOrphanBytes": 456,
+      "rollbackPhysicalBytes": 780,
+      "cleanedPhysicalBytes": 324,
+      "statusLabelAfterRollback": "已回滚源拓扑 · 孤立分片已清理",
+      "conclusion": "回滚完成：生效拓扑已恢复为提交前版本 TOPO-SRC-4P-1BDC91。源检查点 checkpoint-48200 的 6 个源分片仍被训练任务 task-decoder-v4-18b 引用，全部保留未删除。本次已确认的 S0、S1（8 个目标副本，456 GB）未被记为恢复，已标记为「孤立待清理」；临时分片 S2、S3、S4、S5 已撤销。容量统计：提交态 324 GB（源拓扑基线），含孤立物理占用 780 GB。恢复结论：可基于源拓扑与源检查点恢复训练，孤立分片待 GC 清理。"
+    }
+  ],
+  "matrixChecks": [
+    {
+      "label": "6 节点 · 参数分片（均衡）",
+      "checks": [
+        {
+          "name": "M[6 节点 · 参数分片（均衡）] 目标拓扑版本随参数变化且容量核验正确",
+          "pass": true
+        },
+        {
+          "name": "M[6 节点 · 参数分片（均衡）] 两种时序字段齐全且失败阶段一致",
+          "pass": true
+        },
+        {
+          "name": "M[6 节点 · 参数分片（均衡）] 回滚容量/孤立统计符合参数布局",
+          "pass": true
+        },
+        {
+          "name": "M[6 节点 · 参数分片（均衡）] 状态摘要与恢复结论",
+          "pass": true
+        },
+        {
+          "name": "M[6 节点 · 参数分片（均衡）] 清理后容量回落源基线 324 GB",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "label": "8 节点 · 参数分片（含空闲节点）",
+      "checks": [
+        {
+          "name": "M[8 节点 · 参数分片（含空闲节点）] 目标拓扑版本随参数变化且容量核验正确",
+          "pass": true
+        },
+        {
+          "name": "M[8 节点 · 参数分片（含空闲节点）] 两种时序字段齐全且失败阶段一致",
+          "pass": true
+        },
+        {
+          "name": "M[8 节点 · 参数分片（含空闲节点）] 回滚容量/孤立统计符合参数布局",
+          "pass": true
+        },
+        {
+          "name": "M[8 节点 · 参数分片（含空闲节点）] 状态摘要与恢复结论",
+          "pass": true
+        },
+        {
+          "name": "M[8 节点 · 参数分片（含空闲节点）] 清理后容量回落源基线 324 GB",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "label": "5 节点 · 参数分片（worker-01 过载 108/96）",
+      "checks": [
+        {
+          "name": "M[5 节点 · 参数分片（worker-01 过载 108/96）] 目标拓扑版本随参数变化且容量核验正确",
+          "pass": true
+        },
+        {
+          "name": "M[5 节点 · 参数分片（worker-01 过载 108/96）] 两种时序字段齐全且失败阶段一致",
+          "pass": true
+        },
+        {
+          "name": "M[5 节点 · 参数分片（worker-01 过载 108/96）] 回滚容量/孤立统计符合参数布局",
+          "pass": true
+        },
+        {
+          "name": "M[5 节点 · 参数分片（worker-01 过载 108/96）] 状态摘要与恢复结论",
+          "pass": true
+        },
+        {
+          "name": "M[5 节点 · 参数分片（worker-01 过载 108/96）] 清理后容量回落源基线 324 GB",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "label": "4 节点 · 全量复制（每节点 6 分片 / 384 GB）",
+      "checks": [
+        {
+          "name": "M[4 节点 · 全量复制（每节点 6 分片 / 384 GB）] 目标拓扑版本随参数变化且容量核验正确",
+          "pass": true
+        },
+        {
+          "name": "M[4 节点 · 全量复制（每节点 6 分片 / 384 GB）] 两种时序字段齐全且失败阶段一致",
+          "pass": true
+        },
+        {
+          "name": "M[4 节点 · 全量复制（每节点 6 分片 / 384 GB）] 回滚容量/孤立统计符合参数布局",
+          "pass": true
+        },
+        {
+          "name": "M[4 节点 · 全量复制（每节点 6 分片 / 384 GB）] 状态摘要与恢复结论",
+          "pass": true
+        },
+        {
+          "name": "M[4 节点 · 全量复制（每节点 6 分片 / 384 GB）] 清理后容量回落源基线 324 GB",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "integrityChecks": [
+    {
+      "name": "L1 运行账本哈希链完整",
+      "pass": true
+    },
+    {
+      "name": "L2 7 次运行记录 recordId/runId 全部唯一（含两种时序+参数矩阵）",
+      "pass": true
+    },
+    {
+      "name": "L3 追加新运行后，旧记录载荷指纹保持不变（历史未被覆盖）",
+      "pass": true
+    },
+    {
+      "name": "L4 不同参数产生不同目标拓扑版本标识",
+      "pass": true
+    },
+    {
+      "name": "L5 落盘 JSONL 重新解析后哈希链仍完整",
+      "pass": true
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "entryType": "run.record",
+      "runId": "run-0249",
+      "at": "09:41:36",
+      "hash": "f5f1566c7dd1b"
+    },
+    {
+      "seq": 2,
+      "entryType": "run.rollback",
+      "runId": "run-0249",
+      "at": "09:41:48",
+      "hash": "1ec27d8c596902"
+    },
+    {
+      "seq": 3,
+      "entryType": "task.resumed",
+      "runId": "run-0249",
+      "at": "09:42:00",
+      "hash": "1c347e9b64b03e"
+    },
+    {
+      "seq": 4,
+      "entryType": "run.record",
+      "runId": "run-0250",
+      "at": "09:41:48",
+      "hash": "12f6f03f82cc0e"
+    },
+    {
+      "seq": 5,
+      "entryType": "run.rollback",
+      "runId": "run-0250",
+      "at": "09:42:00",
+      "hash": "1c07faa9ef76fe"
+    },
+    {
+      "seq": 6,
+      "entryType": "orphan.cleaned",
+      "runId": "run-0250",
+      "at": "09:42:12",
+      "hash": "1db5c134c220de"
+    },
+    {
+      "seq": 7,
+      "entryType": "task.resumed",
+      "runId": "run-0250",
+      "at": "09:42:24",
+      "hash": "d55185b4fb982"
+    },
+    {
+      "seq": 8,
+      "entryType": "run.record",
+      "runId": "run-0251",
+      "at": "09:42:18",
+      "hash": "007a825251926"
+    },
+    {
+      "seq": 9,
+      "entryType": "run.record",
+      "runId": "run-0252",
+      "at": "09:41:48",
+      "hash": "1e656807ffa6a6"
+    },
+    {
+      "seq": 10,
+      "entryType": "run.rollback",
+      "runId": "run-0252",
+      "at": "09:42:00",
+      "hash": "11542b6c4cc3a5"
+    },
+    {
+      "seq": 11,
+      "entryType": "orphan.cleaned",
+      "runId": "run-0252",
+      "at": "09:42:12",
+      "hash": "81b08490870cd"
+    },
+    {
+      "seq": 12,
+      "entryType": "run.record",
+      "runId": "run-0253",
+      "at": "09:41:48",
+      "hash": "9bdc67ecd525c"
+    },
+    {
+      "seq": 13,
+      "entryType": "run.rollback",
+      "runId": "run-0253",
+      "at": "09:42:00",
+      "hash": "206e0a88466a0"
+    },
+    {
+      "seq": 14,
+      "entryType": "orphan.cleaned",
+      "runId": "run-0253",
+      "at": "09:42:12",
+      "hash": "25fe98ec00f35"
+    },
+    {
+      "seq": 15,
+      "entryType": "run.record",
+      "runId": "run-0254",
+      "at": "09:41:48",
+      "hash": "4d390cd1a6a6a"
+    },
+    {
+      "seq": 16,
+      "entryType": "run.rollback",
+      "runId": "run-0254",
+      "at": "09:42:00",
+      "hash": "5f2288bde8057"
+    },
+    {
+      "seq": 17,
+      "entryType": "orphan.cleaned",
+      "runId": "run-0254",
+      "at": "09:42:12",
+      "hash": "1fc3cd1bb07691"
+    },
+    {
+      "seq": 18,
+      "entryType": "run.record",
+      "runId": "run-0255",
+      "at": "09:41:48",
+      "hash": "3e06f40a6ec16"
+    },
+    {
+      "seq": 19,
+      "entryType": "run.rollback",
+      "runId": "run-0255",
+      "at": "09:42:00",
+      "hash": "1bbf1db88d6732"
+    },
+    {
+      "seq": 20,
+      "entryType": "orphan.cleaned",
+      "runId": "run-0255",
+      "at": "09:42:12",
+      "hash": "f75464edcc3d0"
+    }
+  ]
+}
